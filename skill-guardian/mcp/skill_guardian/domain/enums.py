@@ -24,10 +24,7 @@ class RiskLevel(IntEnum):
 class CheckCategory(StrEnum):
     """Security check categories"""
     PROMPT_INJECTION = "prompt_injection"
-    COMMAND_INJECTION = "command_injection"
     COMMAND_EXECUTION = "command_execution"
-    SQL_INJECTION = "sql_injection"
-    PATH_TRAVERSAL = "path_traversal"
     DATA_EXFILTRATION = "data_exfiltration"
     PRIVILEGE_ESCALATION = "privilege_escalation"
     OBFUSCATION = "obfuscation"

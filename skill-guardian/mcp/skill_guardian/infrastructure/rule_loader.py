@@ -47,7 +47,7 @@ class RuleLoader:
                 id=rule_data["id"],
                 name=rule_data["name"],
                 category=category,
-                severity=RiskLevel.from_string(rule_data["severity"]),
+                severity=RiskLevel[rule_data["severity"].capitalize()],
                 patterns=rule_data["patterns"],
                 target_fields=rule_data["target_fields"],
                 description=rule_data.get("description", ""),
