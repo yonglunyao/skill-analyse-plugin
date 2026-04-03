@@ -1,6 +1,6 @@
 # mcp/skill_guardian/application/parser.py
 from pathlib import Path
-from typing import List, Union
+from typing import List
 
 from ..infrastructure.file_reader import FileReader, FileType
 from ..domain.models import ParsedSkill, FileContent
@@ -13,15 +13,15 @@ class SkillParser:
         """Initialize the parser with a file reader."""
         self._reader = FileReader()
 
-    def parse(self, path: str) -> ParsedSkill:
+    def parse(self, path: str) -> List[ParsedSkill]:
         """
-        Parse a skill from the given path.
+        Parse skills from the given path.
 
         Args:
             path: Path to skill file, directory, or zip
 
         Returns:
-            ParsedSkill object containing all skill data
+            List of ParsedSkill objects containing all skill data
 
         Raises:
             FileNotFoundError: If path doesn't exist
@@ -30,17 +30,35 @@ class SkillParser:
         file_type = self._reader.detect_type(path)
 
         if file_type == FileType.MARKDOWN:
-            return self._parse_markdown(path)
+            return [self._parse_markdown(path)]
         elif file_type == FileType.DIRECTORY:
-            return self._parse_directory(path)
+            return [self._parse_directory(path)]
         elif file_type == FileType.ZIP:
             return self._parse_zip(path)
         else:
             raise ValueError(f"Unsupported file type for parsing: {file_type}")
 
-    def parse_batch(self, path: str) -> List[ParsedSkill]:
+    def _parse_markdown(self, path: str) -> ParsedSkill:
+        """Parse a single markdown skill file."""
+        raw = self._reader.read_markdown(path)
+        return self._raw_to_parsed(raw, path, "md")
+
+    def _parse_directory(self, path: str) -> ParsedSkill:
+        """Parse a skill directory."""
+        raw = self._reader.read_directory(path)
+        return self._raw_to_parsed(raw, path, "directory")
+
+    def _parse_zip(self, path: str) -> List[ParsedSkill]:
+        """Parse a zip file containing skills.
+
+        Returns:
+            List of ParsedSkill objects from the zip file
         """
-        Parse multiple skills from a batch directory.
+        raw_skills = self._reader.read_zip(path)
+        return [self._raw_to_parsed(raw, path, "zip") for raw in raw_skills]
+
+    def _parse_batch(self, path: str) -> List[ParsedSkill]:
+        """Parse multiple skills from a batch directory.
 
         Args:
             path: Path to directory containing multiple skills
@@ -49,61 +67,24 @@ class SkillParser:
             List of ParsedSkill objects
         """
         raw_skills = self._reader.read_batch(path)
-        return [self._convert_to_parsed_skill(raw, path, "batch") for raw in raw_skills]
+        return [self._raw_to_parsed(raw, path, "batch") for raw in raw_skills]
 
-    def _parse_markdown(self, path: str) -> ParsedSkill:
-        """Parse a single markdown skill file."""
-        raw = self._reader.read_markdown(path)
-        return self._convert_to_parsed_skill(raw, path, "md")
-
-    def _parse_directory(self, path: str) -> ParsedSkill:
-        """Parse a skill directory."""
-        raw = self._reader.read_directory(path)
-        return self._convert_to_parsed_skill(raw, path, "directory")
-
-    def _parse_zip(self, path: str) -> ParsedSkill:
-        """Parse a zip file containing a skill.
-
-        Note: Assumes zip contains a single skill.
-        For multiple skills, use parse_batch on extracted directory.
-        """
-        raw_skills = self._reader.read_zip(path)
-        if len(raw_skills) == 0:
-            raise ValueError(f"No skills found in zip: {path}")
-        if len(raw_skills) > 1:
-            raise ValueError(
-                f"Zip contains multiple skills. Use parse_batch instead: {path}"
-            )
-        return self._convert_to_parsed_skill(raw_skills[0], path, "zip")
-
-    def _convert_to_parsed_skill(
+    def _raw_to_parsed(
         self, raw: dict, source_path: str, source_type: str
     ) -> ParsedSkill:
         """Convert raw file reader output to ParsedSkill model."""
         scripts = [
-            FileContent(
-                path=s["path"],
-                content=s["content"],
-                language=s["language"],
-            )
+            self._to_file_content(s)
             for s in raw.get("scripts", [])
         ]
 
         references = [
-            FileContent(
-                path=r["path"],
-                content=r["content"],
-                language=r["language"],
-            )
+            self._to_file_content(r)
             for r in raw.get("references", [])
         ]
 
         assets = [
-            FileContent(
-                path=a["path"],
-                content=a["content"],
-                language=a["language"],
-            )
+            self._to_file_content(a)
             for a in raw.get("assets", [])
         ]
 
@@ -117,4 +98,12 @@ class SkillParser:
             assets=assets,
             source_path=source_path,
             source_type=source_type,
+        )
+
+    def _to_file_content(self, data: dict) -> FileContent:
+        """Convert dictionary data to FileContent model."""
+        return FileContent(
+            path=data["path"],
+            content=data["content"],
+            language=data["language"],
         )
