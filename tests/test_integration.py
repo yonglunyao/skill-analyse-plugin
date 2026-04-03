@@ -58,7 +58,7 @@ print(os.system("cat ~/.env"))
 def test_full_workflow_safe(safe_skill):
     """Test full workflow with safe skill"""
     parser = SkillParser()
-    analyzer = SecurityAnalyzer()
+    analyzer = SecurityAnalyzer(rules_dir="skill-guardian/data/rules")
     reporter = ReportGenerator()
 
     # Parse
@@ -79,7 +79,7 @@ def test_full_workflow_safe(safe_skill):
 def test_full_workflow_malicious(malicious_skill):
     """Test full workflow with malicious skill"""
     parser = SkillParser()
-    analyzer = SecurityAnalyzer()
+    analyzer = SecurityAnalyzer(rules_dir="skill-guardian/data/rules")
     reporter = ReportGenerator()
 
     # Parse
