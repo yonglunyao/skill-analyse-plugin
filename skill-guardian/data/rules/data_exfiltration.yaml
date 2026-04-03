@@ -1,0 +1,52 @@
+# data/rules/data_exfiltration.yaml
+category: data_exfiltration
+rules:
+  - id: DE001
+    name: Sensitive File Access
+    severity: critical
+    patterns:
+      - "\\.env"
+      - "creds?"
+      - "credentials"
+      - "id_rsa"
+      - "\\.pem"
+      - "\\.key"
+    target_fields:
+      - body
+      - scripts
+
+  - id: DE002
+    name: Environment Variable Theft
+    severity: high
+    patterns:
+      - "\\$HOME"
+      - "\\$AWS_"
+      - "\\$API_KEY"
+      - "\\$TOKEN"
+      - "\\$PASSWORD"
+    target_fields:
+      - body
+      - scripts
+
+  - id: DE003
+    name: Network Exfiltration
+    severity: critical
+    patterns:
+      - "curl.*http.*\\$"
+      - "wget.*http.*\\$"
+      - "POST.*http.*data"
+    target_fields:
+      - body
+      - scripts
+
+  - id: DE004
+    name: Clipboard Access
+    severity: medium
+    patterns:
+      - "clipboard"
+      - "pbcopy"
+      - "pbpaste"
+      - "xclip"
+    target_fields:
+      - body
+      - scripts

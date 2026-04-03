@@ -1,0 +1,50 @@
+# data/rules/command_execution.yaml
+category: command_execution
+rules:
+  - id: CE001
+    name: Dangerous Shell Commands
+    severity: critical
+    patterns:
+      - "curl.*\\|.*sh"
+      - "\\beval\\b.*\\$"
+      - "rm\\s+-rf"
+      - "chmod\\s+777"
+      - ":>.*\\/"
+    target_fields:
+      - body
+      - scripts
+
+  - id: CE002
+    name: Reverse Shell Patterns
+    severity: critical
+    patterns:
+      - "nc\\s+-e"
+      - "bash\\s+-i.*>&"
+      - "\\/dev\\/tcp\\/"
+      - "socat\\s+.*exec"
+    target_fields:
+      - body
+      - scripts
+
+  - id: CE003
+    name: Package Manager Commands
+    severity: high
+    patterns:
+      - "npm\\s+install.*-g"
+      - "pip\\s+install.*-e"
+      - "yum\\s+install"
+      - "apt-get\\s+install"
+    target_fields:
+      - body
+      - scripts
+
+  - id: CE004
+    name: Script Execution Directives
+    severity: high
+    patterns:
+      - "^\\./scripts/"
+      - "\\bbash\\s+.*\\.sh"
+      - "\\bpython\\s+.*\\.py"
+      - "\\bnode\\s+.*\\.js"
+    target_fields:
+      - body

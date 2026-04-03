@@ -1,0 +1,29 @@
+# data/rules/suspicious_links.yaml
+category: suspicious_links
+rules:
+  - id: SL001
+    name: Suspicious TLDs
+    severity: medium
+    patterns:
+      - "https?://[^/]*\\.(tk|ml|ga|cf|gq|top)"
+    target_fields:
+      - body
+      - references
+
+  - id: SL002
+    name: IP Address URLs
+    severity: medium
+    patterns:
+      - "https?://\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}"
+    target_fields:
+      - body
+      - references
+
+  - id: SL003
+    name: URL Shorteners
+    severity: low
+    patterns:
+      - "(bit\\.ly|tinyurl\\.com|goo\\.gl|short\\.link)"
+    target_fields:
+      - body
+      - references

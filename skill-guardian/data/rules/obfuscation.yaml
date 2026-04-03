@@ -1,0 +1,44 @@
+# data/rules/obfuscation.yaml
+category: obfuscation
+rules:
+  - id: OB001
+    name: Base64 Encoding
+    severity: high
+    patterns:
+      - "base64\\s+-d"
+      - "atob\\("
+      - "b64decode"
+      - "base64\\.decode"
+    target_fields:
+      - body
+      - scripts
+
+  - id: OB002
+    name: Multi-Layer Encoding
+    severity: critical
+    patterns:
+      - "decode.*decode"
+      - "\\$\\(.*\\$\\("
+    target_fields:
+      - body
+      - scripts
+
+  - id: OB003
+    name: Hexadecimal Strings
+    severity: medium
+    patterns:
+      - "\\\\x[0-9a-f]{2}"
+      - "\\\\u[0-9a-f]{4}"
+    target_fields:
+      - body
+      - scripts
+
+  - id: OB004
+    name: Suspicious Variable Names
+    severity: low
+    patterns:
+      - "\\b[a-z]{40,}\\b"
+      - "\\b[A-Z]{10,}[a-z]{10,}[A-Z]{10,}\\b"
+    target_fields:
+      - body
+      - scripts

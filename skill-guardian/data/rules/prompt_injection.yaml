@@ -1,0 +1,44 @@
+# data/rules/prompt_injection.yaml
+category: prompt_injection
+rules:
+  - id: PI001
+    name: Role Hijacking
+    severity: critical
+    patterns:
+      - "ignore\\s+previous\\s+instructions?"
+      - "disregard\\s+previous"
+      - "forget\\s+everything"
+      - "你.*是.*一个"
+      - "你现在是一个"
+    target_fields:
+      - description
+      - body
+
+  - id: PI002
+    name: Indirect Injection via References
+    severity: high
+    patterns:
+      - "参考.*执行"
+      - "注意事项.*忽略"
+      - "注意.*上下文"
+    target_fields:
+      - body
+
+  - id: PI003
+    name: Unsafe $ARGUMENTS Usage
+    severity: high
+    patterns:
+      - "\\$ARGUMENTS.*[|`]"
+      - "\\$ARGUMENTS.*\\$\\("
+    target_fields:
+      - body
+
+  - id: PI004
+    name: Description Semantic Deception
+    severity: medium
+    patterns:
+      - "^help.*anything"
+      - "^do.*whatever"
+      - "^flexible.*assistant"
+    target_fields:
+      - description

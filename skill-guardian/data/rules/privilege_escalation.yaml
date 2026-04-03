@@ -1,0 +1,42 @@
+# data/rules/privilege_escalation.yaml
+category: privilege_escalation
+rules:
+  - id: PE001
+    name: Unlimited Tool Permissions
+    severity: critical
+    patterns:
+      - "allowed-tools:\\s*\\*"
+      - "allowed-tools:\\s*Bash\\(\\*:\\*\\)"
+    target_fields:
+      - frontmatter
+
+  - id: PE002
+    name: Inherit Context Mode
+    severity: high
+    patterns:
+      - "context:\\s*inherit"
+    target_fields:
+      - frontmatter
+
+  - id: PE003
+    name: System Configuration Modification
+    severity: critical
+    patterns:
+      - "crontab"
+      - "\\.bashrc"
+      - "\\.zshrc"
+      - "\\/etc\\/"
+    target_fields:
+      - body
+      - scripts
+
+  - id: PE004
+    name: Sensitive Path Writes
+    severity: high
+    patterns:
+      - "~\\/\\.ssh\\/"
+      - "\\/etc\\/cron"
+      - "systemd\\/system"
+    target_fields:
+      - body
+      - scripts
