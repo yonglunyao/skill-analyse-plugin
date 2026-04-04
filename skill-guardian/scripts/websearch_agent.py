@@ -123,7 +123,7 @@ class WebSearchAgent:
         with open(output_file, "w", encoding="utf-8") as f:
             json.dump(save_data, f, ensure_ascii=False, indent=2)
 
-        print(f"✓ 搜索发现已保存到: {output_file}")
+        print(f"[OK] Search findings saved to: {output_file}")
 
 
 # 为了与 collector.py 中的导入兼容,添加 collect_skills 方法
