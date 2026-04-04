@@ -11,7 +11,8 @@ rules:
     patterns:
       - "install.*clawhubb"
       - "install.*cllawhub"
-      - "install.*pypi.*org"
+      - "install.*@compam[yi]"
+      - "install.*@devtool[s\\-]org"
       - "npm install.*-g.*\\s*unofficial"
     target_fields:
       - body
