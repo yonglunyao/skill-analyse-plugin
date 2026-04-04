@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "search_time": "2026-04-04T15:31:10.451047",
+    "total_findings": 1,
+    "categories_searched": [
+      "test"
+    ]
+  },
+  "findings": [
+    {
+      "category": "test",
+      "keyword": "test keyword",
+      "timestamp": "2024-01-01T00:00:00",
+      "status": "test",
+      "findings": []
+    }
+  ]
+}

@@ -150,19 +150,19 @@ if __name__ == "__main__":
 
     try:
         agent = WebSearchAgent()
-        print("✓ WebSearch Agent 初始化成功")
+        print("[OK] WebSearch Agent initialized")
 
         # 加载关键词
         keywords = agent._load_keywords()
-        print(f"✓ 加载关键词成功,共 {len(keywords.get('categories', {}))} 个分类")
+        print(f"[OK] Keywords loaded: {len(keywords.get('categories', {}))} categories")
 
         # 搜索所有分类
         results = agent.search_all_categories()
-        print(f"✓ 搜索完成,共 {len(results)} 个结果")
+        print(f"[OK] Search complete: {len(results)} results")
 
         # 保存结果
         agent.save_findings(results)
-        print("✓ 结果已保存")
+        print("[OK] Results saved")
 
     except Exception as e:
         print(f"✗ 测试失败: {e}", file=__import__('sys').stderr)
