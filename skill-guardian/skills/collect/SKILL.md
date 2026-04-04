@@ -42,6 +42,6 @@ arguments:
 ## 下一步
 
 收集完成后:
-1. 编辑 `skill-guardian/candidates/agent_findings.yaml`
-2. 创建 `rules_new.yaml` 和 `cases_new.yaml`
-3. 运行 `/continue --quarter 2026-Q2`
+1. 审核 `skill-guardian/candidates/` 下的候选文件
+2. 确认 `candidates/rules/*.yaml` 和 `candidates/cases/*.yaml` 内容
+3. 运行 `/continue --quarter 2026-Q2` 执行合并

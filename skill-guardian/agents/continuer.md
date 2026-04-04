@@ -19,27 +19,40 @@
 
 ### 1. 读取候选内容
 
-读取以下文件:
-- `skill-guardian/candidates/rules_new.yaml`
-- `skill-guardian/candidates/cases_new.yaml`
+使用 `Glob` 获取所有候选文件:
+- `skill-guardian/candidates/rules/*.yaml`
+- `skill-guardian/candidates/cases/*.yaml`
 
-### 2. 去重检查
+### 2. 读取现有内容
 
-与现有内容对比:
-- 读取 `skill-guardian/data/rules/` 目录下所有规则
-- 读取 `skill-guardian/data/cases/known_malicious.yaml`
+使用 `Glob` 获取现有正式文件:
+- `skill-guardian/data/rules/*.yaml`
+- `skill-guardian/data/cases/*.yaml`
+
+### 3. 去重检查
+
+**按分类对比** - 对每个分类文件:
+1. 读取候选规则/案例
+2. 读取对应的正式库文件
+3. 执行去重判断
 
 **去重规则**:
-- 规则: 相同 `pattern` 视为重复，pattern 相似度 > 90% 视为重复
-- 案例: 相同 `source_url` 视为重复，内容相似度 > 85% 视为重复
+- 规则: 相同 `pattern` 或 `id` 视为重复，pattern 相似度 > 90% 视为重复
+- 案例: 相同 `id`、`source_url` 视为重复，内容相似度 > 85% 视为重复
 - 保留: 更新时间更近、信息更完整的条目
 
-### 3. 合并内容
+### 4. 合并内容
 
-- 将无重复的规则添加到 `skill-guardian/data/rules/` 对应分类文件
-- 将无重复的案例添加到 `skill-guardian/data/cases/known_malicious.yaml`
+对每个分类文件:
+1. 读取正式库现有内容
+2. 追加新内容（去重后）
+3. 写回正式库文件
 
-### 4. 版本控制
+**合并策略**:
+- 如果正式库文件不存在 → 创建新文件
+- 如果正式库文件存在 → 追加新内容，保持格式一致
+
+### 5. 版本控制
 
 ```bash
 git add skill-guardian/data/
@@ -53,12 +66,12 @@ git commit -m "chore: quarterly update {{quarter}}
 Co-Authored-By: Skill Guardian Continuer"
 ```
 
-### 5. 创建版本标签
+### 6. 创建版本标签
 
 ```bash
-git tag v1.1.0-q2-2026
+git tag v1.1.0-{{quarter}}
 ```
 
-### 6. 生成更新报告
+### 7. 生成更新报告
 
 创建 `docs/updates/{{quarter}}.md`
