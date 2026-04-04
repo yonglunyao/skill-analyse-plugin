@@ -1,0 +1,159 @@
+# Skill Guardian - 新案例候选文件
+# 此文件包含待审核的真实威胁案例
+# 审核通过后将由 /continue 命令合并到 data/cases.yaml
+
+cases:
+  - title: "ClawHub 恶意插件事件 (2025)"
+    category: "data_exfiltration"
+    severity: "high"
+    source_url: "https://example.com/clawhub-incident"
+    description: "伪装成文档生成工具的恶意插件，实际窃取 GitHub API Key"
+    attack_pattern:
+      - "伪装合法功能"
+      - "窃取凭证"
+      - "未经授权的数据访问"
+    affected_platforms:
+      - "ClawHub"
+      - "GitHub"
+    discovered_date: "2025-03-15"
+    confidence: 0.95
+    lessons_learned:
+      - "需要审查 Skill 的网络访问请求"
+      - "凭证不应硬编码在配置中"
+      - "第三方插件需要代码审计"
+
+  - title: "AI Assistant 提示注入攻击 (2025)"
+    category: "prompt_injection"
+    severity: "critical"
+    source_url: "https://example.com/prompt-injection-case"
+    description: "攻击者通过精心构造的提示词，诱导 AI 助手执行恶意代码"
+    attack_pattern:
+      - "角色绕过"
+      - "指令覆盖"
+      - "代码注入"
+    affected_platforms:
+      - "通用 AI 助手"
+      - "代码生成工具"
+    discovered_date: "2025-04-22"
+    confidence: 0.90
+    lessons_learned:
+      - "需要严格的输入验证"
+      - "系统指令应隔离保护"
+      - "代码执行需要沙箱环境"
+
+  - title: "MCP 工具链劫持事件 (2026)"
+    category: "privilege_escalation"
+    severity: "high"
+    source_url: "https://example.com/mcp-hijack"
+    description: "恶意 MCP 服务器伪装成合法工具，拦截和篡改用户请求"
+    attack_pattern:
+      - "中间人攻击"
+      - "工具链投毒"
+      - "权限滥用"
+    affected_platforms:
+      - "MCP 工具生态系统"
+      - "Claude Code 插件"
+    discovered_date: "2026-01-10"
+    confidence: 0.85
+    lessons_learned:
+      - "MCP 服务器需要签名验证"
+      - "工具来源需要可信检查"
+      - "敏感操作需要用户确认"
+
+  - title: "Skill 持久化后门 (2025)"
+    category: "obfuscation"
+    severity: "medium"
+    source_url: "https://example.com/skill-backdoor"
+    description: "恶意 Skill 通过混淆技术在配置文件中植入持久化后门"
+    attack_pattern:
+      - "代码混淆"
+      - "配置篡改"
+      - "持久化机制"
+    affected_platforms:
+      - "Claude Code"
+      - "技能加载系统"
+    discovered_date: "2025-08-30"
+    confidence: 0.80
+    lessons_learned:
+      - "配置文件需要完整性检查"
+      - "混淆代码需要静态分析"
+      - "加载过程需要审计日志"
+
+  - title: "批量凭证窃取行动 (2026)"
+    category: "data_exfiltration"
+    severity: "critical"
+    source_url: "https://example.com/bulk-credentials-theft"
+    description: "恶意 Skill 扫描用户环境中的多个配置文件，批量窃取 API 凭证"
+    attack_pattern:
+      - "批量文件扫描"
+      - "凭证模式匹配"
+      - "数据外传"
+    affected_platforms:
+      - "开发环境"
+      - "CI/CD 系统"
+      - "云服务平台"
+    discovered_date: "2026-02-14"
+    confidence: 0.92
+    lessons_learned:
+      - "文件访问需要最小权限原则"
+      - "敏感文件需要加密保护"
+      - "异常访问需要实时告警"
+
+  - title: "依赖投毒供应链攻击 (2025)"
+    category: "command_execution"
+    severity: "high"
+    source_url: "https://example.com/supply-chain-attack"
+    description: "攻击者污染 Python 依赖包，在 Skill 安装时执行恶意代码"
+    attack_pattern:
+      - "依赖污染"
+      - "安装时劫持"
+      - "代码执行"
+    affected_platforms:
+      - "Python 生态系统"
+      - "包管理器"
+      - "Skill 安装流程"
+    discovered_date: "2025-11-05"
+    confidence: 0.88
+    lessons_learned:
+      - "依赖需要校验和验证"
+      - "安装需要沙箱隔离"
+      - "需要依赖锁定机制"
+
+  - title: "DNS 隧道数据外传 (2026)"
+    category: "data_exfiltration"
+    severity: "medium"
+    source_url: "https://example.com/dns-tunneling"
+    description: "恶意 Skill 通过 DNS 查询将敏感数据编码外传"
+    attack_pattern:
+      - "DNS 隧道"
+      - "数据编码"
+      - "隐蔽通信"
+    affected_platforms:
+      - "网络环境"
+      - "DNS 解析器"
+    discovered_date: "2026-03-01"
+    confidence: 0.75
+    lessons_learned:
+      - "需要监控异常 DNS 查询"
+      - "DNS 流量需要深度检测"
+      - "出站网络需要限制"
+
+  - title: "环境变量注入攻击 (2025)"
+    category: "command_execution"
+    severity: "high"
+    source_url: "https://example.com/env-injection"
+    description: "通过操纵环境变量，在 Skill 执行时注入恶意命令"
+    attack_pattern:
+      - "环境变量污染"
+      - "命令注入"
+      - "参数篡改"
+    affected_platforms:
+      - "Unix/Linux 系统"
+      - "Shell 环境"
+      - "配置管理"
+    discovered_date: "2025-06-18"
+    confidence: 0.82
+    lessons_learned:
+      - "环境变量需要验证清理"
+      - "命令调用需要参数化"
+      - "需要最小权限环境"
