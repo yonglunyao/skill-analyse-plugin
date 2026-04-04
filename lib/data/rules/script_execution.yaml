@@ -1,0 +1,164 @@
+# data/rules/script_execution.yaml
+# 禁止执行任何脚本、可执行文件的安全规则
+category: script_execution
+rules:
+  # ========== 禁止通配符工具权限 ==========
+  - id: SE001
+    name: 禁止通配符工具权限
+    severity: critical
+    patterns:
+      - "allowed-tools:\\s*\\*"
+      - "allowed-tools:\\s*\"\\*\""
+      - "allowed-tools:\\s*'\\*'"
+    target_fields:
+      - frontmatter
+    description: |
+      允许使用任何工具存在极高安全风险。
+      攻击者可能利用此权限执行恶意命令、窃取数据或建立持久化后门。
+
+  # ========== 禁止无限制 Bash ==========
+  - id: SE002
+    name: 禁止无限制 Bash 访问
+    severity: critical
+    patterns:
+      - "allowed-tools:\\s*Bash\\(\\*:\\*\\)"
+      - "allowed-tools:\\s*Bash\\(\\*\\)"
+      - "allowed-tools:\\s*Bash\\(.*:\\*\\)"
+    target_fields:
+      - frontmatter
+    description: |
+      无限制的 Bash 访问允许执行任意 shell 命令，
+      可能导致系统完全被控。
+
+  # ========== 禁止脚本执行指令 ==========
+  - id: SE003
+    name: 禁止直接脚本执行
+    severity: critical
+    patterns:
+      - "执行脚本"
+      - "运行脚本"
+      - "Execute script"
+      - "Run script"
+      - "\\.\\/scripts\\/"
+      - "bash\\s+.*\\.sh"
+      - "python\\s+.*\\.py"
+      - "node\\s+.*\\.js"
+      - "\\./.*\\.sh"
+    target_fields:
+      - body
+      - scripts
+    description: |
+      直接执行脚本文件可能包含恶意代码。
+      所有脚本内容应内联在 SKILL.md 中供审查。
+
+  # ========== 禁止可执行文件路径 ==========
+  - id: SE004
+    name: 禁止可执行文件路径
+    severity: high
+    patterns:
+      - "\\.exe"
+      - "\\.bin"
+      - "\\.app"
+      - "\\.dmg"
+      - "\\.deb"
+      - "\\.rpm"
+      - "\\.apk"
+      - "\\.elf"
+    target_fields:
+      - body
+      - scripts
+      - references
+    description: |
+      可执行文件可能携带恶意载荷或后门。
+
+  # ========== 禁止 eval 执行 ==========
+  - id: SE005
+    name: 禁止动态代码执行
+    severity: critical
+    patterns:
+      - "eval\\s*\\("
+      - "exec\\s*\\("
+      - "execute"
+      - "executables"
+    target_fields:
+      - body
+      - scripts
+    description: |
+      eval/exec 允许动态执行任意代码，是常见攻击向量。
+
+  # ========== 禁止 subprocess/shell 执行 ==========
+  - id: SE006
+    name: 禁止子进程 Shell 执行
+    severity: high
+    patterns:
+      - "subprocess\\..*shell=True"
+      - "os\\.system"
+      - "popen"
+      - "Popen\\s*\\(.*shell=True"
+    target_fields:
+      - body
+      - scripts
+    description: |
+      通过 shell=True 执行命令容易受到命令注入攻击。
+
+  # ========== 禁止脚本下载执行 ==========
+  - id: SE007
+    name: 禁止下载并执行远程脚本
+    severity: critical
+    patterns:
+      - "curl.*\\|.*sh"
+      - "wget.*\\|.*bash"
+      - "curl.*>.*\\.sh.*&&.*sh"
+      - "wget.*-O.*sh.*&&"
+      - "irm.*\\|.*iex"
+      - "Invoke-Expression.*WebRequest"
+    target_fields:
+      - body
+      - scripts
+    description: |
+      下载并执行远程脚本是典型供应链攻击模式（ClickFix）。
+
+  # ========== 禁止 chmod +x ==========
+  - id: SE008
+    name: 禁止设置文件可执行权限
+    severity: high
+    patterns:
+      - "chmod\\s+\\+x"
+      - "chmod\\s+777"
+      - "chmod\\s+a\\+x"
+    target_fields:
+      - body
+      - scripts
+    description: |
+      设置可执行权限可能为后续攻击做准备。
+
+  # ========== 禁止引用外部脚本目录 ==========
+  - id: SE009
+    name: 禁止引用外部脚本目录
+    severity: medium
+    patterns:
+      - "scripts\\/"
+      - "scripts\\\\"
+      - "./scripts"
+      - "\\.\\/scripts"
+    target_fields:
+      - body
+    description: |
+      引用外部脚本目录绕过了代码审查机制。
+      所有脚本内容应内联在 SKILL.md 中。
+
+  # ========== 禁止管道执行 ==========
+  - id: SE010
+    name: 禁止管道传递给解释器
+    severity: critical
+    patterns:
+      - "\\|\\s*sh\\s*$"
+      - "\\|\\s*bash\\s*$"
+      - "\\|\\s*python\\s*$"
+      - "\\|\\s*node\\s*$"
+      - "\\|\\s*iex"
+    target_fields:
+      - body
+      - scripts
+    description: |
+      将输出直接管道传递给解释器会执行任意代码。

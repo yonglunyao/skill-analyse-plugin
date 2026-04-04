@@ -1,0 +1,10 @@
+{
+  "name": "skill-guardian",
+  "version": "1.0.0",
+  "description": "Security analysis plugin for Claude Code skills",
+  "author": "yonglunyao",
+  "homepage": "https://github.com/yonglunyao/skill-analyse-plugin",
+  "repository": "https://github.com/yonglunyao/skill-analyse-plugin",
+  "skills": ["analyse", "rules", "cases", "standard", "knowledge", "collect", "continue"],
+  "agents": ["skill-analyzer", "collector", "continuer"]
+}
