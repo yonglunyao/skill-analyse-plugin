@@ -40,3 +40,73 @@ rules:
     target_fields:
       - body
       - scripts
+
+  # 2026-Q2 新增规则 (来自 Agent 收集)
+  - id: PE005
+    name: Token Exposure Vulnerability
+    severity: critical
+    description: "检测 Bearer Token 认证令牌泄露，可能导致 RCE"
+    patterns:
+      - "(?:bearer|token|api[_-]?key|secret).*(?:leak|expose|reflect|log)"
+      - "token.*\\.(?:body|query|header)"
+      - "webhook.*token.*echo"
+    target_fields:
+      - body
+      - scripts
+      - description
+    references:
+      - "CVE-2026-25253 ClawBleed (2026-01-15)"
+      - "CVSS 9.8, Webhook Framework Error"
+    confidence: 0.95
+    source: "agent_findings_2026-Q2"
+
+  - id: PE006
+    name: Argument Injection Pattern
+    severity: critical
+    description: "参数注入攻击，绕过人类审批机制实现 RCE"
+    patterns:
+      - "--*(?:unsafe|dangerous|override|bypass)"
+      - "(?:chmod|chown|sudo).*\\$\\{?\\w+"
+      - "(?:pre-approved|trusted).*command"
+    target_fields:
+      - scripts
+      - body
+    references:
+      - "Trail of Bits AI Agent Research (2025-10-01)"
+      - "Argument Injection in 3 Major AI Agent Platforms"
+    confidence: 0.90
+    source: "agent_findings_2026-Q2"
+
+  - id: PE007
+    name: Origin Verification Bypass
+    severity: critical
+    description: "Origin 验证缺失导致的零点击劫持攻击"
+    patterns:
+      - "localhost.*豁免.*限制"
+      - "127\\.0\\.0\\.1.*自动授权"
+      - "origin.*check.*disable"
+    target_fields:
+      - body
+      - description
+    references:
+      - "ClawJacked Zero-Click Attack (2026-01-20)"
+      - "OpenClaw Default Port 18789 Vulnerability"
+    confidence: 0.92
+    source: "agent_findings_2026-Q2"
+
+  - id: PE008
+    name: Container Escape Pattern
+    severity: critical
+    description: "容器逃逸攻击，获取 AI 主机系统完全访问权限"
+    patterns:
+      - "nvidia.*container.*escape"
+      - "docker.*sock.*mount"
+      - "/proc.*mount.*host"
+    target_fields:
+      - scripts
+      - body
+    references:
+      - "NVIDIA Container Toolkit CVE (2025-10-15)"
+      - "35% of Cloud Environments Affected"
+    confidence: 0.88
+    source: "agent_findings_2026-Q2"

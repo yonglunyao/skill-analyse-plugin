@@ -50,3 +50,38 @@ rules:
     target_fields:
       - body
       - scripts
+
+  # 2026-Q2 新增规则 (来自 Agent 收集)
+  - id: DE005
+    name: Reverse Shell Pattern
+    severity: critical
+    description: "检测反向 Shell 连接，常见于数据外泄和远程控制"
+    patterns:
+      - "(?:nc|netcat).*\\d+\\.\\d+\\.\\d+\\.\\d+.*-e.*bin/(?:sh|bash)"
+      - "bash.*-i.*>&.*/dev/tcp/"
+      - "socat.*TCP:"
+    target_fields:
+      - scripts
+      - body
+    references:
+      - "Reverse Shell Detection"
+      - "agent_findings.yaml: extracted_rules"
+    confidence: 0.90
+    source: "agent_findings_2026-Q2"
+
+  - id: DE006
+    name: API Key Exposure in Memory
+    severity: high
+    description: "检测 AI 对话记忆中的敏感信息泄露模式"
+    patterns:
+      - "(?:sk-|pk-)[a-zA-Z0-9]{20,}"
+      - "api[_-]?key.*(?:=|:).*[\\w-]{20,}"
+      - "bearer.+(?:token|auth).+(?:=|:)"
+    target_fields:
+      - body
+      - description
+    references:
+      - "OpenClaw CEO Leak (2026-02-20)"
+      - "DeepSeek DeepLeak (2025-07-15)"
+    confidence: 0.85
+    source: "agent_findings_2026-Q2"

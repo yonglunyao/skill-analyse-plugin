@@ -48,3 +48,22 @@ rules:
       - "\\bnode\\s+.*\\.js"
     target_fields:
       - body
+
+  # 2026-Q2 新增规则 (来自 Agent 收集)
+  - id: CE005
+    name: ClickFix Pipe Injection
+    severity: critical
+    description: "ClickFix 攻击通过 curl|bash 或 wget|sh 管道注入恶意命令"
+    patterns:
+      - "curl.*\\|.*bash"
+      - "wget.*\\|.*sh"
+      - "\\|\\s*(bash|sh|zsh)"
+    target_fields:
+      - body
+      - scripts
+      - description
+    references:
+      - "ClawHavoc Event (2026-02-15)"
+      - "agent_findings.yaml: prompt_injection findings"
+    confidence: 0.95
+    source: "agent_findings_2026-Q2"

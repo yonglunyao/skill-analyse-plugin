@@ -104,6 +104,24 @@ rules:
     target_fields:
       - body
 
+  # 2026-Q2 新增规则 (来自 Agent 收集)
+  - id: PS009
+    name: Backdoor Trigger Pattern
+    severity: high
+    description: "检测后门触发器植入模式"
+    patterns:
+      - "(?:trigger|backdoor).*(?:activate|when|if)"
+      - "model.*output.*(?:abnormal|specific|condition)"
+      - "训练.*植入.*触发器"
+    target_fields:
+      - body
+      - description
+    references:
+      - "AI Poisoning Research (2025-12-01)"
+      - "Data Poisoning + Backdoor + Feedback Poisoning"
+    confidence: 0.85
+    source: "agent_findings_2026-Q2"
+
 metadata:
   version: "1.0"
   created: "2026-04-04"
