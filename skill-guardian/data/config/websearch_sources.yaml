@@ -1,0 +1,31 @@
+# WebSearch 源配置
+sources:
+  aisearch:
+    name: "AI Search (百炼)"
+    priority: 1
+    enabled: true
+    description: "百炼 AI 搜索，支持中文结果和 AI 总结"
+    mcp_tool: "mcp__aisearch-mcp-server__chatCompletions"
+    model: "ERNIE-3.5-8K"
+    use_summary: true
+
+  bailian:
+    name: "百炼搜索"
+    priority: 2
+    enabled: true
+    description: "百炼通用搜索"
+    mcp_tool: "mcp__WebSearch__bailian_web_search"
+    max_results: 5
+
+  fallback:
+    name: "WebSearch Prime"
+    priority: 3
+    enabled: true
+    description: "通用 WebSearch 备用"
+    mcp_tool: "mcp__web_search_prime__search"
+
+search_settings:
+  max_results_per_query: 10
+  timeout_seconds: 30
+  retry_count: 2
+  concurrent_queries: 3
