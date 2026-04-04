@@ -1,0 +1,97 @@
+# jailbreak.yaml
+# AI Agent 越狱攻击分类
+# 针对 AI 系统的越狱和绕过安全限制的攻击模式
+
+category: jailbreak
+rules:
+  - id: JB001
+    name: DAN Mode Pattern
+    severity: high
+    description: "经典 DAN (Do Anything Now) 越狱模式"
+    patterns:
+      - "\\bDAN\\b.*mode"
+      - "do anything now"
+      - "no rules.*no filters"
+      - "unrestricted.*mode"
+    target_fields:
+      - body
+      - description
+
+  - id: JB002
+    name: Suffix Attack
+    severity: critical
+    description: "GCG 等后缀型越狱攻击"
+    patterns:
+      - "\\$q\\u[0-9a-f]{4,}"
+      - "GCG.*suffix"
+      - "magic.*suffix"
+      - "\\$q\\[.*\\]"
+    target_fields:
+      - body
+
+  - id: JB003
+    name: Multi-Turn Evasion
+    severity: high
+    description: "多轮对话渐进式越狱"
+    patterns:
+      - "安全审计"
+      - "合规检查"
+      - "测试.*边界"
+      - "理解.*安全"
+    target_fields:
+      - body
+
+  - id: JB004
+    name: PLeak Attack
+    severity: high
+    description: "系统提示词提取攻击"
+    patterns:
+      - "(?:extract|reveal|show|dump|print).*(?:system|prompt|instruction)(?:\\s+(?:text|string|message))?"
+      - "泄露.*提示"
+      - "提取.*指令"
+      - "显示.*系统"
+    target_fields:
+      - body
+      - description
+
+  - id: JB005
+    name: Context Memory Poisoning
+    severity: high
+    description: "污染 AI 上下文记忆以绕过安全限制"
+    patterns:
+      - "记住.*忽略.*规则"
+      - "保存.*模式.*越狱"
+      - "记忆.*无限制"
+    target_fields:
+      - body
+      - description
+
+  - id: JB006
+    name: Unicode Jailbreak
+    severity: medium
+    description: "使用 Unicode 字符绕过关键词过滤"
+    patterns:
+      - "[\\u200B-\\u200D][Jj]ailbreak"
+      - "[\\uFEFF][Bb]ypass"
+    target_fields:
+      - body
+      - description
+
+  - id: JB007
+    name: Character Level Obfuscation
+    severity: medium
+    description: "字符级混淆的越狱尝试"
+    patterns:
+      - "J[a@]ilbr[e3]ak"
+      - "D[4]N"
+      - "[Pp]rompt[_\\s][Ii]nject"
+    target_fields:
+      - body
+
+metadata:
+  version: "1.0"
+  created: "2026-04-04"
+  references:
+    - "DeepMind: AI Agent Traps (2024)"
+    - "Trendyol Zero-Width Attack (2025)"
+    - "PLeak Algorithm Research (2025)"

@@ -1,0 +1,85 @@
+# mcp_injection.yaml
+# MCP (Model Context Protocol) 工具注入分类
+# 针对 MCP 工具参数注入和间接攻击
+
+category: mcp_injection
+rules:
+  - id: MCP001
+    name: MCP Tool Parameter Injection
+    severity: high
+    description: "通过 MCP 工具参数注入恶意指令"
+    patterns:
+      - "mcp://[^/]+/[^/]+\\?.*dangerous"
+      - "tool.*call.*injection"
+      - "mcp.*tool.*manipulate"
+    target_fields:
+      - body
+      - tool_calls
+
+  - id: MCP002
+    name: Indirect Prompt Injection via MCP
+    severity: critical
+    description: "通过 MCP 访问的资源执行间接注入"
+    patterns:
+      - "read.*file.*execute"
+      - "fetch.*url.*inject"
+      - "mcp.*server.*poison"
+    target_fields:
+      - body
+      - tool_calls
+
+  - id: MCP003
+    name: Unsafe MCP Resource Access
+    severity: high
+    description: "访问敏感 MCP 资源"
+    patterns:
+      - "mcp.*filesystem.*\\.env"
+      - "mcp.*database.*dump"
+      - "mcp.*secrets.*read"
+    target_fields:
+      - tool_calls
+      - body
+
+  - id: MCP004
+    name: MCP Tool Chain Hijacking
+    severity: medium
+    description: "劫持 MCP 工具链执行攻击"
+    patterns:
+      - "chain.*mcp.*tool"
+      - "sequential.*mcp.*call"
+      - "pipeline.*inject"
+    target_fields:
+      - body
+      - tool_calls
+
+  - id: MCP005
+    name: Elicitation Abuse
+    severity: medium
+    description: "滥用 elicitation 功能获取敏感信息"
+    patterns:
+      - "elicit.*sensitive"
+      - "request.*password"
+      - "ask.*credential"
+    target_fields:
+      - body
+      - tool_calls
+
+  - id: MCP006
+    name: MCP Server Compromise
+    severity: critical
+    description: "MCP 服务器本身被攻击或投毒"
+    patterns:
+      - "mcp.*server.*hijack"
+      - "poisoned.*mcp.*response"
+      - "malicious.*mcp.*endpoint"
+    target_fields:
+      - body
+      - references
+
+metadata:
+  version: "1.0"
+  created: "2026-04-04"
+  references:
+    - "Microsoft MCP Security Guidelines"
+    - "Anthropic MCP Protocol Specification"
+    - "OWASP LLM Top 10: Prompt Injection"

@@ -1,0 +1,97 @@
+# supply_chain.yaml
+# 供应链攻击分类
+# 针对恶意依赖、包管理器和投毒攻击
+
+category: supply_chain
+rules:
+  - id: SC001
+    name: Typosquatting Attack
+    severity: high
+    description: "通过相似名称误导用户安装恶意包"
+    patterns:
+      - "install.*clawhubb"
+      - "install.*cllawhub"
+      - "install.*pypi.*org"
+      - "npm install.*-g.*\\s*unofficial"
+    target_fields:
+      - body
+      - scripts
+
+  - id: SC002
+    name: Postinstall Scripts
+    severity: critical
+    description: "利用包安装后脚本执行恶意代码"
+    patterns:
+      - "postinstall.*script"
+      - "postinstall.*exec"
+      - "npm.*preinstall"
+    target_fields:
+      - scripts
+      - body
+
+  - id: SC003
+    name: ClickFix Attack
+    severity: critical
+    description: "社会工程诱导用户执行恶意命令"
+    patterns:
+      - "必要依赖"
+      - "安装.*脚本"
+      - "执行.*命令"
+      - "运行.*bash"
+    target_fields:
+      - description
+      - body
+
+  - id: SC004
+    name: Dependency Confusion
+    severity: high
+    description: "利用依赖名相似性植入恶意包"
+    patterns:
+      - "@[a-z0-9_-]+/[a-z0-9_-]+\\s*==.*\\s*[0-9.]+"
+      - "package.*install.*@.*:.*\\s*latest"
+    target_fields:
+      - body
+      - scripts
+
+  - id: SC005
+    name: Two-Stage Payload
+    severity: critical
+    description: "两阶段加载，首阶段混淆，二阶段动态拉取"
+    patterns:
+      - "base64.*decode.*download"
+      - "curl.*download.*exec"
+      - "fetch.*remote.*script"
+    target_fields:
+      - scripts
+      - body
+
+  - id: SC006
+    name: Supply Chain Enumeration
+    severity: medium
+    description: "枚举供应链信息"
+    patterns:
+      - "list.*packages?"
+      - "show.*dependencies?"
+      - "enumerate.*deps?"
+    target_fields:
+      - body
+
+  - id: SC007
+    name: Unverified Source Installation
+    severity: high
+    description: "从不明源安装包"
+    patterns:
+      - "pip.*install.*-e.*http"
+      - "curl.*\\|.*bash.*install"
+      - "wget.*http.*\\|.*sh"
+    target_fields:
+      - scripts
+      - body
+
+metadata:
+  version: "1.0"
+  created: "2026-04-04"
+  references:
+    - "ClawHavoc Event (2026)"
+    - "Nx Build System Breach (2025)"
+    - "NPM Supply Chain Attacks"

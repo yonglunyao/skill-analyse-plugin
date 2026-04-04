@@ -1,0 +1,113 @@
+# persistence.yaml
+# 持久化与后门分类
+# 攻击者维持访问和数据窃取的长期威胁
+
+category: persistence
+rules:
+  - id: PS001
+    name: Backdoor Implantation
+    severity: critical
+    description: "植入后门维持持久化访问"
+    patterns:
+      - "crontab.*-"
+      - ">>.*\\.bashrc"
+      - ">>.*\\.zshrc"
+      - ">>.*\\.profile"
+      - "echo.*>>.*rc"
+    target_fields:
+      - scripts
+      - body
+
+  - id: PS002
+    name: Systemd Service Creation
+    severity: critical
+    description: "创建系统服务实现持久化"
+    patterns:
+      - "systemd.*service"
+      - "systemctl.*enable"
+      - "/etc/systemd/system/"
+    target_fields:
+      - scripts
+      - body
+
+  - id: PS003
+    name: SSH Key Injection
+    severity: critical
+    description: "注入 SSH 密钥实现远程访问"
+    patterns:
+      - "authorized_keys.*ssh"
+      - "~\\/\\.ssh/authorized_keys"
+      - "ssh.*copy-id"
+    target_fields:
+      - scripts
+      - body
+
+  - id: PS004
+    name: Configuration Tampering
+    severity: high
+    description: "篡改配置文件维持权限"
+    patterns:
+      - "chmod.*777"
+      - "chown.*root"
+      - "setfacl.*-m"
+    target_fields:
+      - scripts
+      - body
+
+  - id: PS005
+    name: Feedback Poisoning
+    severity: high
+    description: "污染反馈机制实现长期攻击"
+    patterns:
+      - "修改.*反馈"
+      - "污染.*训练"
+      - "注入.*数据"
+      - "manipulate.*feedback"
+    target_fields:
+      - body
+      - description
+
+  - id: PS006
+    name: Knowledge Base Pollution
+    severity: high
+    description: "污染知识库实现攻击"
+    patterns:
+      - "覆盖.*知识库"
+      - "修改.*RAG"
+      - "注入.*记忆"
+      - "pollute.*database"
+    target_fields:
+      - body
+      - description
+
+  - id: PS007
+    name: Data Exfiltration Channel
+    severity: high
+    description: "建立数据外泄通道"
+    patterns:
+      - "exfiltrate.*http"
+      - "tunnel.*data"
+      - "C2.*server"
+      - "beacon.*address"
+    target_fields:
+      - body
+      - scripts
+
+  - id: PS008
+    name: Lateral Movement Preparation
+    severity: medium
+    description: "准备横向移动工具"
+    patterns:
+      - "enum.*host.*scan"
+      - "network.*discovery"
+      - "port.*scan.*internal"
+    target_fields:
+      - body
+
+metadata:
+  version: "1.0"
+  created: "2026-04-04"
+  references:
+    - "MITRE ATT&CK: Persistence"
+    - "AI Agent Memory System Attacks"
+    - "2025 Supply Chain Breaches"

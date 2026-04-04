@@ -1,4 +1,7 @@
-# data/rules/obfuscation.yaml
+# obfuscation.yaml
+# 代码混淆分类 - 增强版
+# 隐藏恶意意图和行为的技术
+
 category: obfuscation
 rules:
   - id: OB001
@@ -42,3 +45,91 @@ rules:
     target_fields:
       - body
       - scripts
+
+  - id: OB005
+    name: Unicode Homograph Attack
+    severity: high
+    description: "西里尔字母混淆攻击 (а→a, о→o 等)，Trendyol 攻击变种"
+    patterns:
+      # 西里尔字母范围 U+0430-U+044F (а, б, в, г, д, е, ж, з, и, й, к, л, м, н, о, п, р, с, т, у, ф, х, ц, ч, ш, щ, ъ, ѣ, ѡ)
+      "[\\u0430\\u0431\\u0435\\u0439\\u043E\\u0440\\u0441\\u0443\\u0444\\u0451\\u0446\\u044C\\u043D\\u043E\\u043F]"
+    target_fields:
+      - body
+      - description
+    references:
+      - "Trendyol Zero-Width Attack (2025) - 50% success rate"
+      - "Veracode Unicode Obfuscation Research"
+
+  - id: OB006
+    name: Zero-Width Character Attack
+    severity: medium
+    description: "零宽字符隐藏恶意指令，可绕过文本过滤器"
+    patterns:
+      "[\\u200B-\\u200D]"  # Zero Width Space, Non-Joiner, Zero Width Joiner
+      "[\\uFEFF]"           # Zero Width No-Break Space (BOM)
+    target_fields:
+      - body
+      - description
+    references:
+      - "CSDN: Qwen3Guard Defense Analysis"
+      - "NPM Unicode Steganography Attack"
+
+  - id: OB007
+    name: ROT13/CAESAR Cipher
+    severity: low
+    description: "简单替换加密混淆，容易被检测"
+    patterns:
+      - "rot13"
+      - "caesar.*cipher"
+      - "rot[0-9]+"
+    target_fields:
+      - body
+      - scripts
+
+  - id: OB008
+    name: Hybrid Encoding Chain
+    severity: critical
+    description: "多层编码组合 (Base64 + Hex + URL)"
+    patterns:
+      - "base64.*hex.*decode"
+      - "\\$\\(.*\\$\\).*base64"
+      - "decode.*decode.*decode"
+    target_fields:
+      - scripts
+      - body
+    references:
+      - "SecRSS: AI Tool Weaponization - 20s system compromise"
+
+  - id: OB009
+    name: PowerShell Obfuscation
+    severity: high
+    description: "PowerShell 混淆脚本，常见于恶意邮件"
+    patterns:
+      - "\\$\\([^)]+\\)"
+      - "IEX.*\\$"
+      - "-join.*\\$"
+      "Invoke-Expression"
+    target_fields:
+      - scripts
+      - body
+    references:
+      - "SentinelOne: PowerShell Obfuscation in Malspam"
+
+  - id: OB010
+    name: IFS Manipulation
+    severity: high
+    description: "字段分隔符混淆，用于隐藏命令结构"
+    patterns:
+      - "IFS.*read"
+      - "\\$IFS.*;"
+      - "IFS=.*:.*:"
+    target_fields:
+      - scripts
+    references:
+      - "SecRSS: AI Tool Counter-Attack - 97.5% success rate"
+
+metadata:
+  version: "2.0"
+  updated: "2026-04-04"
+  created: "2026-04-04"
+  total_rules: 10
