@@ -7,9 +7,10 @@ This module exposes the application services as MCP tools that Claude Code can i
 from typing import List, Optional
 from mcp.server.fastmcp import FastMCP
 
-from ..services.skill_parser import SkillParser
-from ..services.security_analyzer import SecurityAnalyzer
-from ..services.reporter import Reporter
+from ..application.parser import SkillParser
+from ..application.analyzer import SecurityAnalyzer
+from ..application.reporter import ReportGenerator
+from ..application.query_service import QueryService
 
 
 def create_mcp_server() -> FastMCP:
@@ -24,7 +25,8 @@ def create_mcp_server() -> FastMCP:
     # Initialize services
     parser = SkillParser()
     analyzer = SecurityAnalyzer()
-    reporter = Reporter()
+    reporter = ReportGenerator()
+    query = QueryService()
 
     @mcp.tool()
     def parse_skill(path: str) -> str:
@@ -79,6 +81,111 @@ def create_mcp_server() -> FastMCP:
             return reporter.to_json(report_paths)
         except Exception as e:
             return f"Error generating report: {str(e)}"
+
+    @mcp.tool()
+    def query_rules(
+        rule_id: Optional[str] = None,
+        category: Optional[str] = None,
+        severity: Optional[str] = None
+    ) -> str:
+        """
+        Query security rules with optional filters.
+
+        Args:
+            rule_id: Specific rule ID to fetch (e.g., "PI001")
+            category: Filter by category (e.g., "prompt_injection")
+            severity: Filter by severity (e.g., "critical")
+
+        Returns:
+            JSON string containing matching rules
+        """
+        try:
+            rules = query.query_rules(rule_id=rule_id, category=category, severity=severity)
+            return query.to_json(rules)
+        except Exception as e:
+            return f"Error querying rules: {str(e)}"
+
+    @mcp.tool()
+    def query_cases(
+        pattern: Optional[str] = None,
+        category: Optional[str] = None,
+        severity: Optional[str] = None
+    ) -> str:
+        """
+        Query known malicious cases with optional filters.
+
+        Args:
+            pattern: Search pattern to match in name/description
+            category: Filter by category
+            severity: Filter by severity
+
+        Returns:
+            JSON string containing matching cases
+        """
+        try:
+            cases = query.query_cases(pattern=pattern, category=category, severity=severity)
+            return query.to_json(cases)
+        except Exception as e:
+            return f"Error querying cases: {str(e)}"
+
+    @mcp.tool()
+    def get_standard() -> str:
+        """
+        Get the malicious skill determination standard.
+
+        Returns:
+            JSON string containing the standard document
+        """
+        try:
+            standard = query.get_standard()
+            return query.to_json(standard)
+        except Exception as e:
+            return f"Error getting standard: {str(e)}"
+
+    @mcp.tool()
+    def query_knowledge(query: str) -> str:
+        """
+        Query the security knowledge base.
+
+        Args:
+            query: Search query string
+
+        Returns:
+            JSON string containing relevant knowledge entries
+        """
+        try:
+            results = query.query_knowledge(query)
+            return query.to_json(results)
+        except Exception as e:
+            return f"Error querying knowledge: {str(e)}"
+
+    @mcp.tool()
+    def get_categories() -> str:
+        """
+        Get all available security categories.
+
+        Returns:
+            JSON string containing category list
+        """
+        try:
+            categories = query.get_categories()
+            return query.to_json({"categories": categories})
+        except Exception as e:
+            return f"Error getting categories: {str(e)}"
+
+    @mcp.tool()
+    def get_severities() -> str:
+        """
+        Get all severity levels.
+
+        Returns:
+            JSON string containing severity list
+        """
+        try:
+            severities = query.get_severities()
+            return query.to_json({"severities": severities})
+        except Exception as e:
+            return f"Error getting severities: {str(e)}"
 
     return mcp
 

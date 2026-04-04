@@ -8,6 +8,6 @@
     "command": "uvx",
     "args": ["--from", "mcp-server-python", "skill_guardian.server:run"]
   },
-  "skills": ["analyse"],
+  "skills": ["analyse", "rules", "cases", "standard", "knowledge"],
   "agents": ["skill-analyzer"]
 }
