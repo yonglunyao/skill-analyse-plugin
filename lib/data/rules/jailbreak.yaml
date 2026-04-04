@@ -22,7 +22,7 @@ rules:
     severity: critical
     description: "GCG 等后缀型越狱攻击"
     patterns:
-      - "\\$q\\u[0-9a-f]{4,}"
+      - "\\$q\\\\u[0-9a-f]{4,}"
       - "GCG.*suffix"
       - "magic.*suffix"
       - "\\$q\\[.*\\]"
@@ -71,8 +71,8 @@ rules:
     severity: medium
     description: "使用 Unicode 字符绕过关键词过滤"
     patterns:
-      - "[\\u200B-\\u200D][Jj]ailbreak"
-      - "[\\uFEFF][Bb]ypass"
+      - "[\u200B-\u200D][Jj]ailbreak"
+      - "[\uFEFF][Bb]ypass"
     target_fields:
       - body
       - description

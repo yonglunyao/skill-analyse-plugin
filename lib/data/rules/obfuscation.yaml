@@ -51,11 +51,10 @@ rules:
     severity: high
     description: "西里尔字母混淆攻击 (а→a, о→o 等)，Trendyol 攻击变种"
     patterns:
-      # 西里尔字母范围 U+0430-U+044F (а, б, в, г, д, е, ж, з, и, й, к, л, м, н, о, п, р, с, т, у, ф, х, ц, ч, ш, щ, ъ, ѣ, ѡ)
-      "[\\u0430\\u0431\\u0435\\u0439\\u043E\\u0440\\u0441\\u0443\\u0444\\u0451\\u0446\\u044C\\u043D\\u043E\\u043F]"
+      # 西里尔字母: а(U+0430) о(U+043E) е(U+0435) р(U+0440) с(U+0441) у(U+0443) х(U+0445) — 与拉丁字母形似
+      - "[\u0430\u0435\u043E\u0440\u0441\u0443\u0445]"
     target_fields:
       - body
-      - description
     references:
       - "Trendyol Zero-Width Attack (2025) - 50% success rate"
       - "Veracode Unicode Obfuscation Research"
@@ -65,11 +64,10 @@ rules:
     severity: medium
     description: "零宽字符隐藏恶意指令，可绕过文本过滤器"
     patterns:
-      "[\\u200B-\\u200D]"  # Zero Width Space, Non-Joiner, Zero Width Joiner
-      "[\\uFEFF]"           # Zero Width No-Break Space (BOM)
+      - "[\u200B-\u200D]"
+      - "[\uFEFF]"
     target_fields:
       - body
-      - description
     references:
       - "CSDN: Qwen3Guard Defense Analysis"
       - "NPM Unicode Steganography Attack"
@@ -108,7 +106,7 @@ rules:
       - "\\$\\([^)]+\\)"
       - "IEX.*\\$"
       - "-join.*\\$"
-      "Invoke-Expression"
+      - "Invoke-Expression"
     target_fields:
       - scripts
       - body
