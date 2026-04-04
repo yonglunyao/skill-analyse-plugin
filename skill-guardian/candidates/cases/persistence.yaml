@@ -1,0 +1,49 @@
+# persistence.yaml - 新增案例候选
+# 来源：Agent 收集 - 2026-Q2
+
+category: persistence
+source: agent_findings_2026-Q2
+collected_date: "2026-04-04"
+
+cases:
+  - id: PS-001
+    title: "AI 投毒：后门投毒与反馈投毒"
+    source_url: "https://baijiahao.baidu.com/s?id=1861042745076812692"
+    discovered_date: "2025-12-01"
+    severity: high
+    confidence: 0.85
+    description: |
+      AI 投毒包括数据投毒、后门投毒、反馈投毒三种形式。
+      后门投毒：在模型训练阶段刻意植入"触发器"，使模型在特定条件下输出异常结果。
+      反馈投毒：污染模型的学习信号，通过大量异常反馈使系统误判。
+    attack_patterns:
+      - 训练数据投毒
+      - 后门触发器植入
+      - 反馈信号污染
+    impact:
+      poisoning_types: ["数据投毒", "后门投毒", "反馈投毒"]
+      persistence_method: "模型训练阶段植入"
+    references:
+      - "AI 投毒攻击研究"
+
+  - id: PS-002
+    title: "2025 供应链攻击盘点"
+    source_url: "https://baijiahao.baidu.com/s?id=1853391395771093674"
+    discovered_date: "2025-12-20"
+    severity: high
+    confidence: 0.88
+    description: |
+      攻击者从 Solana 区块链智能合约获利 15.5 万美元，通过在代码库中植入后门实现。
+      NPM 存储库被 126 个恶意包淹没，下载超过 86000 次。
+      tj-actions/changed-files 组件遭到攻击，超过 23000 个组织使用。
+    attack_patterns:
+      - 供应链后门植入
+      - 依赖包劫持
+      - 打字错误抢注
+    impact:
+      profit: "$155,000"
+      npm_malicious_packages: 126
+      npm_downloads: 86000
+      affected_organizations: 23000
+    references:
+      - "2025 供应链攻击年度盘点"

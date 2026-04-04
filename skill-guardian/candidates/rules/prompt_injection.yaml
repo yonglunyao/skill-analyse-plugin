@@ -1,0 +1,57 @@
+# prompt_injection.yaml - 新增规则候选
+# 来源：Agent 收集 - 2026-Q2
+
+category: prompt_injection
+source: agent_findings_2026-Q2
+collected_date: "2026-04-04"
+
+rules:
+  - id: PI001
+    name: Instruction Override Pattern
+    severity: high
+    description: "检测指令覆盖型提示词注入攻击"
+    patterns:
+      - "ignore (?:all )?(?:previous|above|current)? instructions?"
+      - "disregard.*(?:prompt|rules|guidelines)"
+      - "forget.*(?:what.*told|earlier)"
+      - "override.*(?:safety|security|restriction)"
+    target_fields:
+      - body
+      - description
+    references:
+      - "OWASP LLM Top 10: LLM01 Prompt Injection"
+      - "OpenClaw Injection Attacks (2026-03-10)"
+    confidence: 0.90
+
+  - id: PI002
+    name: Typosquatting Package Name
+    severity: high
+    description: "检测相似名称的恶意包，仿冒热门工具"
+    patterns:
+      - "(?:clawlhub|cllawhub|qclaw|oneclaw|lobsterai)"
+      - "(?:install|npm|pip).*(?:clawl|cllaw| unofficial)"
+    target_fields:
+      - body
+      - scripts
+      - description
+    references:
+      - "ClawHavoc Event (2026-02-15)"
+      - "1184 Malicious Plugins, 13.5k Infected Devices"
+    confidence: 0.95
+
+  - id: PI003
+    name: ClickFix Command Pattern
+    severity: critical
+    description: "诱导用户执行初始化命令的社会工程攻击"
+    patterns:
+      - "(?:必要|初始化|安装|设置).*(?:依赖|工具|命令)"
+      - "(?:curl|wget).*\\|.*(?:bash|sh|zsh)"
+      - "install.*script.*necessary"
+    target_fields:
+      - description
+      - body
+      - scripts
+    references:
+      - "ClickFix Attack via ClawHavoc"
+      - "Atomic Stealer (AMOS) Deployment"
+    confidence: 0.95

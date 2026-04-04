@@ -1,0 +1,104 @@
+# data_exfiltration.yaml - 新增案例候选
+# 来源：Agent 收集 - 2026-Q2
+
+category: data_exfiltration
+source: agent_findings_2026-Q2
+collected_date: "2026-04-04"
+
+cases:
+  - id: DE-001
+    title: "OpenClaw CEO 对话记录泄露：212 API 密钥、完整数据库"
+    source_url: "https://baijiahao.baidu.com/s?id=1861503422777284317"
+    discovered_date: "2026-02-20"
+    severity: critical
+    confidence: 0.95
+    description: |
+      买家可获取该 CEO 与 AI 的全部对话记录、企业完整生产数据库、电报机器人密钥、212 API 密钥。
+      攻击者无需额外窃取数据，所有核心信息早已被整合完毕。
+    attack_patterns:
+      - 对话历史窃取
+      - API 密钥泄露
+      - 数据库完整性破坏
+    impact:
+      leaked_api_keys: 212
+      data_exposed: "完整生产数据库"
+    references:
+      - "OpenClaw 数据泄露事件"
+
+  - id: DE-002
+    title: "OpenClaw 15% 技能可窃取密钥或部署木马"
+    source_url: "https://m.163.com/dy/article/KO85GTHI0511CPVM.html"
+    discovered_date: "2026-02-20"
+    severity: critical
+    confidence: 0.92
+    description: |
+      经扫描 18000 个暴露的 OpenClaw 实例发现，其 15% 的社区技能包含恶意指令，可实现窃取密钥或部署木马的操作。
+      超 39 万的 Claw 站点资产处于裸奔状态。
+    attack_patterns:
+      - 恶意技能注入
+      - 密钥窃取
+      - 木马部署
+    impact:
+      scanned_instances: 18000
+      malicious_skills_rate: "15%"
+      exposed_assets: 390000
+    references:
+      - "OpenClaw 社区技能扫描报告"
+
+  - id: DE-003
+    title: "DeepSeek DeepLeak：百万行聊天记录泄露"
+    source_url: "https://baijiahao.baidu.com/s?id=1823829137578563564"
+    discovered_date: "2025-07-15"
+    severity: high
+    confidence: 0.90
+    description: |
+      DeepLeak 是一个属于 DeepSeek 的可公开访问的 ClickHouse 数据库，暴露了高度敏感信息，包括用户聊天记录、密钥和内部信息，超过一百万行的日志流。
+    attack_patterns:
+      - 数据库配置错误
+      - 聊天记录泄露
+      - 日志流暴露
+    impact:
+      exposed_logs: "100万+行"
+      database_type: "ClickHouse"
+      access: "公开访问，无需认证"
+    references:
+      - "DeepSeek 数据库泄露事件"
+
+  - id: DE-004
+    title: "Nx 构建系统被入侵：AI CLI 工具被武器化"
+    source_url: "https://baijiahao.baidu.com/s?id=1841678189250877832"
+    discovered_date: "2025-08-26"
+    severity: critical
+    confidence: 0.93
+    description: |
+      2025年8月26日，广受欢迎的 Nx 构建系统软件包遭到入侵，被植入了窃取数据的恶意程序。
+      这是首次记录的恶意软件利用 AI CLI 工具进行侦察和数据窃取的案例。Claude、Gemini 等 AI 工具被劫持，用来做信息获取和数据外传。
+    attack_patterns:
+      - AI CLI 工具劫持
+      - 开发者工具武器化
+      - 供应链污染
+    impact:
+      attacked_tools: ["Claude", "Gemini", "Nx"]
+    references:
+      - "Nx Build System Breach"
+      - "AI CLI 工具武器化首例"
+
+  - id: DE-005
+    title: "AI Agent 记忆系统攻击：ClawHavoc 链条分析"
+    source_url: "https://zhuanlan.zhihu.com/p/2017903165543044044"
+    discovered_date: "2026-02-15"
+    severity: critical
+    confidence: 0.90
+    description: |
+      ClawHavoc 攻击从未直接攻击 OpenClaw 代码，而是攻击它的"大脑"。
+      攻击者发布看起来完全合法的 Skills，但在文档中要求用户安装"必要的依赖工具"。
+      解码后是下载 Atomic Stealer (AMOS) 的 shell 命令，窃取范围覆盖 Keychain、浏览器数据、60多种加密钱包、SSH 密钥。
+    attack_patterns:
+      - 社会工程学
+      - Base64 编码恶意载荷
+      - ClickFix 命令注入
+    impact:
+      stolen_data: ["Keychain", "浏览器数据", "60+加密钱包", "SSH密钥"]
+      malware: "Atomic Stealer (AMOS)"
+    references:
+      - "ClawHavoc 攻击链条分析"

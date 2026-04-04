@@ -1,0 +1,24 @@
+# command_execution.yaml - 新增规则候选
+# 来源：Agent 收集 - 2026-Q2
+
+category: command_execution
+source: agent_findings_2026-Q2
+collected_date: "2026-04-04"
+
+rules:
+  - id: CE001
+    name: ClickFix Pipe Injection
+    severity: critical
+    description: "ClickFix 攻击通过 curl|bash 或 wget|sh 管道注入恶意命令"
+    patterns:
+      - "curl.*\\|.*bash"
+      - "wget.*\\|.*sh"
+      - "\\|\\s*(bash|sh|zsh)"
+    target_fields:
+      - body
+      - scripts
+      - description
+    references:
+      - "ClawHavoc Event (2026-02-15)"
+      - "agent_findings.yaml: prompt_injection findings"
+    confidence: 0.95

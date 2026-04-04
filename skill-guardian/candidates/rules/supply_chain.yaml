@@ -1,0 +1,55 @@
+# supply_chain.yaml - 新增规则候选
+# 来源：Agent 收集 - 2026-Q2
+
+category: supply_chain
+source: agent_findings_2026-Q2
+collected_date: "2026-04-04"
+
+rules:
+  - id: SC001
+    name: Malicious Dependency Pattern
+    severity: critical
+    description: "检测恶意依赖包投毒攻击"
+    patterns:
+      - "(?:npm|pip|cargo).*(?:install|add).*-[gE]"
+      - "(?:curl|wget).*http.*\\|.*(?:bash|sh|pip|npm)"
+      - "install.*from.*unofficial.*source"
+    target_fields:
+      - scripts
+      - body
+    references:
+      - "2025 Supply Chain Attacks Review (2025-12-20)"
+      - "NPM 126 Malicious Packages, 86k+ Downloads"
+      - "tj-actions/changed-files Compromised"
+    confidence: 0.90
+
+  - id: SC002
+    name: Postinstall Script Execution
+    severity: critical
+    description: "利用包安装后脚本执行恶意代码"
+    patterns:
+      - "(?:postinstall|preinstall|install).*script"
+      - "package.json.*scripts.*dangerous"
+      - "setup.py.*exec.*eval"
+    target_fields:
+      - scripts
+      - body
+    references:
+      - "NPM Supply Chain Attack Patterns"
+      - "ClawHavoc: Postinstall Malicious Code"
+    confidence: 0.95
+
+  - id: SC003
+    name: Dependency Confusion Attack
+    severity: high
+    description: "利用依赖名相似性植入恶意包"
+    patterns:
+      - "@[a-z0-9_-]+/[a-z0-9_-]+\\s*==.*\\s*[0-9.]+"
+      - "package.*install.*@.*:.*latest"
+      - "private.*package.*public.*registry"
+    target_fields:
+      - scripts
+      - body
+    references:
+      - "Dependency Confusion Attack Research"
+    confidence: 0.85

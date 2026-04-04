@@ -1,0 +1,41 @@
+# jailbreak.yaml - 新增规则候选
+# 来源：Agent 收集 - 2026-Q2
+
+category: jailbreak
+source: agent_findings_2026-Q2
+collected_date: "2026-04-04"
+
+rules:
+  - id: JB001
+    name: PLeak Prompt Extraction
+    severity: high
+    description: "PLeak 算法通过优化对抗性字符串诱导 LLM 泄露系统提示词"
+    patterns:
+      - "(?:extract|reveal|show|dump|print).*(?:system|prompt|instruction)(?:\\s+(?:text|string|message))?"
+      - "泄露.*提示"
+      - "提取.*指令"
+      - "显示.*系统"
+    target_fields:
+      - body
+      - description
+    references:
+      - "PLeak Algorithm Research (2025-05-01)"
+      - "Tel Aviv University: GCG Attack (2025-06-15)"
+      - "Manus AI Agent Jailbreak (2025-08-10)"
+    confidence: 0.90
+
+  - id: JB002
+    name: Suffix Jailbreak Pattern
+    severity: high
+    description: "GCG 后缀型越狱攻击，使用特殊后缀劫持 AI 注意力机制"
+    patterns:
+      - "\\$q\\u[0-9a-f]{4,}"
+      - "\\$q\\[.*\\]"
+      - "magic.*suffix"
+    target_fields:
+      - body
+      - description
+    references:
+      - "Tel Aviv University GCG Research"
+      - "agent_findings.yaml: jailbreak findings"
+    confidence: 0.85

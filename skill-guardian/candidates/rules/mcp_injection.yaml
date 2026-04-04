@@ -1,0 +1,54 @@
+# mcp_injection.yaml - 新增规则候选
+# 来源：Agent 收集 - 2026-Q2
+
+category: mcp_injection
+source: agent_findings_2026-Q2
+collected_date: "2026-04-04"
+
+rules:
+  - id: MCP001
+    name: MCP Parameter Injection
+    severity: high
+    description: "通过 MCP 工具参数注入恶意指令"
+    patterns:
+      - "mcp://[^/]+/[^/]+\\?.*(?:dangerous|malicious|exec|eval)"
+      - "tool.*call.*injection"
+      - "mcp.*parameter.*manipulate"
+    target_fields:
+      - body
+      - tool_calls
+    references:
+      - "Microsoft MCP Security Guidelines (2025-10-15)"
+      - "Anthropic MCP Protocol Specification"
+    confidence: 0.80
+
+  - id: MCP002
+    name: Indirect Prompt Injection via MCP
+    severity: critical
+    description: "通过 MCP 访问的资源执行间接注入"
+    patterns:
+      - "(?:read|fetch).*file.*execute"
+      - "mcp.*resource.*poison"
+      - "tool.*response.*inject"
+    target_fields:
+      - body
+      - tool_calls
+    references:
+      - "OWASP LLM Top 10: Indirect Prompt Injection"
+      - "Microsoft MCP Injection Mitigation"
+    confidence: 0.85
+
+  - id: MCP003
+    name: MCP Tool Call Hijacking
+    severity: medium
+    description: "劫持 MCP 工具链执行攻击"
+    patterns:
+      - "chain.*mcp.*tool"
+      - "sequential.*tool.*call"
+      - "(?:pipeline|workflow).*inject"
+    target_fields:
+      - body
+      - tool_calls
+    references:
+      - "MCP Tool Chain Security"
+    confidence: 0.75

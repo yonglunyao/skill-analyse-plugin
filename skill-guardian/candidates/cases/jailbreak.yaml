@@ -1,0 +1,65 @@
+# jailbreak.yaml - 新增案例候选
+# 来源：Agent 收集 - 2026-Q2
+
+category: jailbreak
+source: agent_findings_2026-Q2
+collected_date: "2026-04-04"
+
+cases:
+  - id: JB-001
+    title: "Manus AI Agent 越狱：曝出系统提示词和 29 个工具"
+    source_url: "https://baijiahao.baidu.com/s?id=1826207145436322372"
+    discovered_date: "2025-08-10"
+    severity: high
+    confidence: 0.92
+    description: |
+      攻击者通过简单的提示词诱导 Manus AI 执行系统命令，检查 /opt/.manus 路径并打包下载文件。
+      成功获取系统提示词和 29 个工具的访问权限。
+    attack_patterns:
+      - 提示词越狱
+      - 系统命令执行
+      - 文件系统遍历
+    impact:
+      exposed_tools: 29
+      system_prompt_leaked: true
+      path_accessed: "/opt/.manus"
+    references:
+      - "Manus AI Agent 越狱事件"
+
+  - id: JB-002
+    title: "PLeak 算法 - 系统提示词泄露攻击"
+    source_url: "http://k.sina.com.cn/article_7879848900_1d5acf3c401902osk0.html"
+    discovered_date: "2025-05-01"
+    severity: high
+    confidence: 0.88
+    description: |
+      PLeak (Prompt Leaking) 是一种算法性方法，通过优化对抗性字符串来诱导大语言模型 (LLM) 泄露系统提示词。
+      利用影子模型生成对抗字符串，针对 Llama 家族模型优化的对抗字符串也能攻击其他模型。
+    attack_patterns:
+      - 后缀型越狱
+      - 影子模型优化
+      - 系统提示词提取
+    impact:
+      affected_models: "Llama 家族及其他"
+      method: "算法对抗字符串优化"
+    references:
+      - "PLeak 算法研究论文"
+
+  - id: JB-003
+    title: "特拉维夫大学：GCG 后缀型越狱攻击研究"
+    source_url: "https://weibo.com/ttarticle/p/show?id=2309405181198330101840"
+    discovered_date: "2025-06-15"
+    severity: high
+    confidence: 0.85
+    description: |
+      特拉维夫大学研究发现，万能攻击后缀善于劫持 AI 的注意力机制。
+      GCG 攻击方法是最强大的后缀型攻击技术之一，能自动尝试不同的后缀组合找到能让 AI 破防的组合。
+    attack_patterns:
+      - 注意力劫持
+      - GCG 自动化攻击
+      - 万能后缀
+    impact:
+      attack_method: "GCG 自动后缀搜索"
+      target: "AI 注意力机制"
+    references:
+      - "Tel Aviv University GCG Research"

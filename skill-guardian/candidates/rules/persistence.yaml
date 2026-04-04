@@ -1,0 +1,39 @@
+# persistence.yaml - 新增规则候选
+# 来源：Agent 收集 - 2026-Q2
+
+category: persistence
+source: agent_findings_2026-Q2
+collected_date: "2026-04-04"
+
+rules:
+  - id: PS001
+    name: Backdoor Trigger Pattern
+    severity: high
+    description: "检测后门触发器植入模式"
+    patterns:
+      - "(?:trigger|backdoor).*(?:activate|when|if)"
+      - "model.*output.*(?:abnormal|specific|condition)"
+      - "训练.*植入.*触发器"
+    target_fields:
+      - body
+      - description
+    references:
+      - "AI Poisoning Research (2025-12-01)"
+      - "Data Poisoning + Backdoor + Feedback Poisoning"
+    confidence: 0.85
+
+  - id: PS002
+    name: Feedback Loop Poisoning
+    severity: high
+    description: "污染反馈机制实现长期攻击"
+    patterns:
+      - "(?:污染|修改|注入).*(?:反馈|训练|学习)"
+      - "(?:poison|pollute).*(?:feedback|signal|reward)"
+      - "manipulate.*learning.*signal"
+    target_fields:
+      - body
+      - description
+    references:
+      - "AI Feedback Poisoning Attack"
+      - "System Misclassification via Abnormal Feedback"
+    confidence: 0.85

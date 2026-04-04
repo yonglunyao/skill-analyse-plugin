@@ -1,0 +1,56 @@
+# obfuscation.yaml - 新增规则候选
+# 来源：Agent 收集 - 2026-Q2
+
+category: obfuscation
+source: agent_findings_2026-Q2
+collected_date: "2026-04-04"
+
+rules:
+  - id: OB001
+    name: Base64 Command Obfuscation
+    severity: high
+    description: "检测 Base64 编码的命令注入攻击"
+    patterns:
+      - "(?:echo|\\$\\()[\\w+/=]+\\|.*base64"
+      - "base64\\s*-d"
+      - "\\|.*base64.*\\|"
+    target_fields:
+      - scripts
+      - body
+    references:
+      - "Qwen3Guard Defense Analysis (2025-08-01)"
+      - "AI Tool Weaponization Research"
+    confidence: 0.85
+
+  - id: OB002
+    name: Unicode Obfuscation
+    severity: medium
+    description: "检测 Unicode 字符混淆，包括西里尔字母和零宽字符"
+    patterns:
+      - "[\\u0400-\\u04FF]"
+      - "[\\u0500-\\u052F]"
+      - "[\\u200B-\\u200D]"
+      - "[\\uFEFF]"
+    target_fields:
+      - body
+      - description
+    references:
+      - "Trendyol Zero-Width Attack (2025-05-15)"
+      - "Veracode Unicode Obfuscation Research"
+      - "NPM Unicode Steganography Attack (2025-06-10)"
+    confidence: 0.80
+
+  - id: OB003
+    name: IFS Manipulation
+    severity: high
+    description: "字段分隔符混淆，用于隐藏命令结构"
+    patterns:
+      - "IFS.*read"
+      - "\\$IFS.*;"
+      - "IFS=.*:.*:"
+    target_fields:
+      - scripts
+    references:
+      - "SecRSS: AI Tool Counter-Attack (2025-04-20)"
+      - "97.5% success rate with Base32 + IFS"
+    confidence: 0.88
