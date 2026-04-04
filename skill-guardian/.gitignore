@@ -1,4 +1,6 @@
-candidates/
 __pycache__/
 *.pyc
 *.pyo
+candidates/*.yaml
+candidates/*.md
+!candidates/.gitkeep
