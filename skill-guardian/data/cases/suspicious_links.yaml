@@ -1,0 +1,5 @@
+# suspicious_links.yaml - 已知恶意案例
+category: suspicious_links
+cases:
+  # Existing cases from known_malicious.yaml that fall under this category
+  # Currently no specific cases, file kept for future additions

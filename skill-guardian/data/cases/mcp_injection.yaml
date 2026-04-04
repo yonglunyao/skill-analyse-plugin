@@ -1,0 +1,21 @@
+# mcp_injection.yaml - 已知恶意案例
+category: mcp_injection
+cases:
+  # 2026-Q2 新增案例 (来自 Agent 收集)
+  - id: MCP-001
+    title: "MCP 间接提示词注入防护指南"
+    source_url: "https://developer.microsoft.com/blog/tag/model-context-protocol"
+    discovered_date: "2025-10-15"
+    severity: medium
+    confidence: 0.80
+    description: |
+      Microsoft 发布关于如何在 Model Context Protocol (MCP) 中缓解提示词注入攻击的指南。
+      MCP 是 Anthropic 主导的开放协议，定义了连接大语言模型与外部工具的标准化接口。
+    attack_patterns:
+      - MCP 工具参数注入
+      - 间接提示词注入
+      - 工具调用劫持
+    impact:
+      protocol: "Model Context Protocol (MCP)"
+      publisher: "Microsoft + Anthropic"
+    source: "agent_findings_2026-Q2"
