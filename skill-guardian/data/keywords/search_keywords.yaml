@@ -1,0 +1,57 @@
+# Skill Guardian 搜索关键词库
+# 用于 Agent + WebSearch 动态搜索安全情报
+
+categories:
+  prompt_injection:
+    - "prompt injection attack 2025"
+    - "jailbreak LLM skill"
+    - "提示注入 攻击 技能"
+    - "AI agent 越狱"
+    - "role hijacking Claude"
+    - "instruction override"
+
+  command_execution:
+    - "LLM command execution vulnerability"
+    - "code injection AI assistant"
+    - "命令注入 AI 插件"
+    - "MCP tool injection"
+    - "shell injection skill"
+    - "reverse shell AI agent"
+
+  data_exfiltration:
+    - "API key exfiltration LLM"
+    - "data leak AI agent"
+    - "插件 投毒 API密钥"
+    - "skill credential theft"
+    - "environment variable dumping"
+    - "clipboard hijacking AI"
+
+  privilege_escalation:
+    - "LLM privilege escalation"
+    - "AI agent permission bypass"
+    - "权限提升 Claude skill"
+    - "context inheritance attack"
+    - "unlimited tool access"
+    - "allowed-tools wildcard"
+
+  obfuscation:
+    - "prompt obfuscation techniques"
+    - "AI jailbreak encoding"
+    - "混淆 技术 绕过"
+    - "base64 prompt injection"
+    - "hexadecimal encoding LLM"
+    - "multi-layer encoding"
+
+  platform_specific:
+    - "ClawHub malicious plugin"
+    - "Claude Code skill vulnerability"
+    - "OpenClaw 安全漏洞"
+    - "Qclaw 插件审查"
+    - "MCP server security"
+    - "Agent Skills security"
+
+# 季度时间范围搜索
+quarterly_template:
+  - "{category} security {quarter} {year}"
+  - "AI skill vulnerability {year}"
+  - "LLM attack pattern {quarter}"
